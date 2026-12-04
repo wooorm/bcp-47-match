@@ -27,6 +27,12 @@ test('basicFilter', async function (t) {
       }, /^Error: Invalid tag ``, expected non-empty string$/)
     })
 
+    await t.test('should throw w/ an empty string range', async function () {
+      assert.throws(function () {
+        basicFilter('de', '')
+      }, /^Error: Invalid range ``, expected non-empty string$/)
+    })
+
     await t.test('should throw w/ a non-string', async function () {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
@@ -159,6 +165,12 @@ test('extendedFilter', async function (t) {
       assert.throws(function () {
         extendedFilter('')
       }, /^Error: Invalid tag ``, expected non-empty string$/)
+    })
+
+    await t.test('should throw w/ an empty string range', async function () {
+      assert.throws(function () {
+        extendedFilter('de', '')
+      }, /^Error: Invalid range ``, expected non-empty string$/)
     })
 
     await t.test('should throw w/ a non-string', async function () {
@@ -331,11 +343,33 @@ test('extendedFilter', async function (t) {
 })
 
 test('lookup', async function (t) {
-  await t.test('wildcard', async function (t) {
-    await t.test('should find nothing w/o `ranges`', async function () {
-      assert.equal(lookup('de-de'), undefined)
+  await t.test('input', async function (t) {
+    await t.test('should throw w/o `tags`', async function () {
+      assert.throws(function () {
+        // @ts-expect-error: test runtime behavior.
+        lookup()
+      }, /^Error: Invalid tag `undefined`, expected non-empty string$/)
     })
 
+    await t.test('should throw w/o `ranges`', async function () {
+      assert.throws(function () {
+        // @ts-expect-error: test runtime behavior.
+        lookup('de-de')
+      }, /^Error: Invalid range `undefined`, expected non-empty string$/)
+    })
+
+    await t.test('should throw w/ an empty string range', async function () {
+      assert.throws(function () {
+        lookup('de-de', '')
+      }, /^Error: Invalid range ``, expected non-empty string$/)
+    })
+
+    await t.test('should support a tag and a range', async function () {
+      assert.equal(lookup('de-de', 'de-DE'), 'de-de')
+    })
+  })
+
+  await t.test('wildcard', async function (t) {
     await t.test('should ignore `*`', async function () {
       assert.equal(lookup(['de-de', 'de-DE'], '*'), undefined)
     })

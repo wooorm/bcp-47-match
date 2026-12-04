@@ -19,7 +19,7 @@ Match [BCP 47][rfc-editor-bcp-47] language tags with language ranges per
 * [API](#api)
   * [`basicFilter(tags[, ranges])`](#basicfiltertags-ranges)
   * [`extendedFilter(tags[, ranges])`](#extendedfiltertags-ranges)
-  * [`lookup(tags[, ranges])`](#lookuptags-ranges)
+  * [`lookup(tags, ranges)`](#lookuptags-ranges)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Related](#related)
@@ -189,7 +189,7 @@ Returns a list of matching tags in the order they matched.
 Possibly empty list of matching tags in the order they matched
 (`Array<string>`).
 
-### `lookup(tags[, ranges])`
+### `lookup(tags, ranges)`
 
 Find the best language tag that matches a list of ranges.
 
@@ -228,7 +228,7 @@ Returns the first match, if any.
 
 * `tags` (`Array<string>` or `string`)
   — list of BCP 47 tags
-* `ranges` (`Array<string>` or `string`, optional)
+* `ranges` (`Array<string>` or `string`)
   — list of RFC 4647 [basic ranges][rfc-editor-rfc-4647-basic-range]
   (`*` is ignored)
 

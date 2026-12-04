@@ -17,6 +17,7 @@ const xoConfig = [
       'prefer-arrow-callback': 'off',
       'require-unicode-regexp': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
+      'unicorn/prefer-logical-operator-over-ternary': 'off',
       'unicorn/single-line-block-comment-style': 'off'
     },
     space: true

@@ -18,26 +18,39 @@ test('basicFilter', async function (t) {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
         basicFilter()
-      }, /^Error: Invalid tag `undefined`, expected non-empty string$/)
+      }, /^Error: Unexpected tag `undefined`, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ an empty string', async function () {
       assert.throws(function () {
         basicFilter('')
-      }, /^Error: Invalid tag ``, expected non-empty string$/)
+      }, /^Error: Unexpected empty tag, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ an empty string range', async function () {
       assert.throws(function () {
         basicFilter('de', '')
-      }, /^Error: Invalid range ``, expected non-empty string$/)
+      }, /^Error: Unexpected empty range, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ a non-string', async function () {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
         basicFilter(1)
-      }, /^Error: Invalid tag `1`, expected non-empty string$/)
+      }, /^Error: Unexpected tag `1`, expected non-empty string or list of strings$/)
+    })
+
+    await t.test(
+      'should throw w/ an empty string in a list',
+      async function () {
+        assert.throws(function () {
+          basicFilter('de', ['de', ''])
+        }, /^Error: Unexpected empty range at index 1, expected non-empty string$/)
+      }
+    )
+
+    await t.test('should support an empty list', async function () {
+      assert.deepEqual(basicFilter([], 'de'), [])
     })
 
     await t.test('should support a tag', async function () {
@@ -158,26 +171,26 @@ test('extendedFilter', async function (t) {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
         extendedFilter()
-      }, /^Error: Invalid tag `undefined`, expected non-empty string$/)
+      }, /^Error: Unexpected tag `undefined`, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ an empty string', async function () {
       assert.throws(function () {
         extendedFilter('')
-      }, /^Error: Invalid tag ``, expected non-empty string$/)
+      }, /^Error: Unexpected empty tag, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ an empty string range', async function () {
       assert.throws(function () {
         extendedFilter('de', '')
-      }, /^Error: Invalid range ``, expected non-empty string$/)
+      }, /^Error: Unexpected empty range, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ a non-string', async function () {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
         extendedFilter(1)
-      }, /^Error: Invalid tag `1`, expected non-empty string$/)
+      }, /^Error: Unexpected tag `1`, expected non-empty string or list of strings$/)
     })
 
     await t.test('should support a tag', async function () {
@@ -348,20 +361,20 @@ test('lookup', async function (t) {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
         lookup()
-      }, /^Error: Invalid tag `undefined`, expected non-empty string$/)
+      }, /^Error: Unexpected tag `undefined`, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/o `ranges`', async function () {
       assert.throws(function () {
         // @ts-expect-error: test runtime behavior.
         lookup('de-de')
-      }, /^Error: Invalid range `undefined`, expected non-empty string$/)
+      }, /^Error: Unexpected range `undefined`, expected non-empty string or list of strings$/)
     })
 
     await t.test('should throw w/ an empty string range', async function () {
       assert.throws(function () {
         lookup('de-de', '')
-      }, /^Error: Invalid range ``, expected non-empty string$/)
+      }, /^Error: Unexpected empty range, expected non-empty string or list of strings$/)
     })
 
     await t.test('should support a tag and a range', async function () {

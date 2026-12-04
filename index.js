@@ -61,6 +61,8 @@
  */
 function factory(check, filter) {
   /**
+   * Filter or lookup.
+   *
    * @param {Tag|Tags} tags
    *   One or more BCP-47 tags.
    * @param {Range|Ranges|undefined} [ranges='*']
@@ -70,10 +72,7 @@ function factory(check, filter) {
    */
   return function (tags, ranges) {
     let left = cast(tags, 'tag')
-    const right = cast(
-      ranges === null || ranges === undefined ? '*' : ranges,
-      'range'
-    )
+    const right = cast(ranges ?? '*', 'range')
     /** @type {Tags} */
     const matches = []
     let rightIndex = -1
@@ -200,7 +199,6 @@ export const extendedFilter = factory(function (tag, range) {
 export const lookup = factory(function (tag, range) {
   let right = range
 
-  /* eslint-disable-next-line no-constant-condition */
   while (true) {
     if (right === '*' || tag === right) return true
 
@@ -218,8 +216,11 @@ export const lookup = factory(function (tag, range) {
  * Validate tags or ranges, and cast them to arrays.
  *
  * @param {string|Array<string>} values
+ *   Tags or ranges.
  * @param {string} name
+ *   Kind of value (used in error).
  * @returns {Array<string>}
+ *   List of values.
  */
 function cast(values, name) {
   const value = values && typeof values === 'string' ? [values] : values

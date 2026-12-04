@@ -11,20 +11,20 @@ Match BCP 47 language tags with language ranges per RFC 4647.
 
 ## Contents
 
-*   [What is this?](#what-is-this)
-*   [When should I use this?](#when-should-i-use-this)
-*   [Install](#install)
-*   [Use](#use)
-*   [API](#api)
-    *   [`basicFilter(tags[, ranges='*'])`](#basicfiltertags-ranges)
-    *   [`extendedFilter(tags[, ranges='*'])`](#extendedfiltertags-ranges)
-    *   [`lookup(tags, ranges)`](#lookuptags-ranges)
-*   [Types](#types)
-*   [Compatibility](#compatibility)
-*   [Security](#security)
-*   [Related](#related)
-*   [Contribute](#contribute)
-*   [License](#license)
+* [What is this?](#what-is-this)
+* [When should I use this?](#when-should-i-use-this)
+* [Install](#install)
+* [Use](#use)
+* [API](#api)
+  * [`basicFilter(tags[, ranges='*'])`](#basicfiltertags-ranges)
+  * [`extendedFilter(tags[, ranges='*'])`](#extendedfiltertags-ranges)
+  * [`lookup(tags, ranges)`](#lookuptags-ranges)
+* [Types](#types)
+* [Compatibility](#compatibility)
+* [Security](#security)
+* [Related](#related)
+* [Contribute](#contribute)
+* [License](#license)
 
 ## What is this?
 
@@ -130,12 +130,12 @@ Returns a list of matching tags in the order they matched.
 
 ###### Parameters
 
-*   `tags` (`string` or `Array<string>`)
-    — list of BCP 47 tags
-*   `ranges` (`string` or `Array<string>`, default: `'*'`)
-    — list of RFC 4647
-    [basic ranges][basic-range]
-    (aka, matching `/^(\*|[a-z]{1,8}(-[a-z0-9]{1,8})*)$/i`)
+* `tags` (`string` or `Array<string>`)
+  — list of BCP 47 tags
+* `ranges` (`string` or `Array<string>`, default: `'*'`)
+  — list of RFC 4647
+  [basic ranges][basic-range]
+  (aka, matching `/^(\*|[a-z]{1,8}(-[a-z0-9]{1,8})*)$/i`)
 
 ###### Returns
 
@@ -177,11 +177,11 @@ with further ranges.
 
 ###### Parameters
 
-*   `tags` (`string` or `Array<string>`)
-    — list of BCP 47 tags
-*   `ranges` (`string` or `Array<string>`, default: `'*'`)
-    — list of RFC 4647 [extended ranges][extended-range]
-    (aka, matching `/^(\*|[a-z]{1,8})(-(\*|[a-z0-9]{1,8}))*$/i`)
+* `tags` (`string` or `Array<string>`)
+  — list of BCP 47 tags
+* `ranges` (`string` or `Array<string>`, default: `'*'`)
+  — list of RFC 4647 [extended ranges][extended-range]
+  (aka, matching `/^(\*|[a-z]{1,8})(-(\*|[a-z0-9]{1,8}))*$/i`)
 
 ###### Returns
 
@@ -224,10 +224,10 @@ Returns the first match, if any.
 
 ###### Parameters
 
-*   `tags` (`string` or `Array<string>`)
-    — list of BCP 47 tags
-*   `ranges` (`string` or `Array<string>`)
-    — list of RFC 4647 basic ranges (but `*` is ignored)
+* `tags` (`string` or `Array<string>`)
+  — list of BCP 47 tags
+* `ranges` (`string` or `Array<string>`)
+  — list of RFC 4647 basic ranges (but `*` is ignored)
 
 ###### Returns
 
@@ -250,20 +250,20 @@ This package is safe.
 
 ## Related
 
-*   [`wooorm/bcp-47`](https://github.com/wooorm/bcp-47)
-    — parse and serialize BCP 47 language tags
-*   [`wooorm/bcp-47-normalize`](https://github.com/wooorm/bcp-47-normalize)
-    — normalize, canonicalize, and format BCP 47 tags
-*   [`wooorm/iso-3166`](https://github.com/wooorm/iso-3166)
-    — ISO 3166 codes
-*   [`wooorm/iso-639-2`](https://github.com/wooorm/iso-639-2)
-    — ISO 639-2 codes
-*   [`wooorm/iso-639-3`](https://github.com/wooorm/iso-639-3)
-    — ISO 639-3 codes
-*   [`wooorm/iso-15924`](https://github.com/wooorm/iso-15924)
-    — ISO 15924 codes
-*   [`wooorm/un-m49`](https://github.com/wooorm/un-m49)
-    — UN M49 codes
+* [`wooorm/bcp-47`](https://github.com/wooorm/bcp-47)
+  — parse and serialize BCP 47 language tags
+* [`wooorm/bcp-47-normalize`](https://github.com/wooorm/bcp-47-normalize)
+  — normalize, canonicalize, and format BCP 47 tags
+* [`wooorm/iso-3166`](https://github.com/wooorm/iso-3166)
+  — ISO 3166 codes
+* [`wooorm/iso-639-2`](https://github.com/wooorm/iso-639-2)
+  — ISO 639-2 codes
+* [`wooorm/iso-639-3`](https://github.com/wooorm/iso-639-3)
+  — ISO 639-3 codes
+* [`wooorm/iso-15924`](https://github.com/wooorm/iso-15924)
+  — ISO 15924 codes
+* [`wooorm/un-m49`](https://github.com/wooorm/un-m49)
+  — UN M49 codes
 
 ## Contribute
 
@@ -276,40 +276,40 @@ See [How to Contribute to Open Source][contribute].
 
 <!-- Definitions -->
 
-[build-badge]: https://github.com/wooorm/bcp-47-match/workflows/main/badge.svg
-
-[build]: https://github.com/wooorm/bcp-47-match/actions
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/wooorm/bcp-47-match.svg
-
-[coverage]: https://codecov.io/github/wooorm/bcp-47-match
-
-[downloads-badge]: https://img.shields.io/npm/dm/bcp-47-match.svg
-
-[downloads]: https://www.npmjs.com/package/bcp-47-match
-
-[size-badge]: https://img.shields.io/bundlephobia/minzip/bcp-47-match.svg
-
-[size]: https://bundlephobia.com/result?p=bcp-47-match
-
-[npm]: https://docs.npmjs.com/cli/install
-
-[esmsh]: https://esm.sh
-
-[license]: license
-
 [author]: https://wooorm.com
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
-
-[typescript]: https://www.typescriptlang.org
-
-[contribute]: https://opensource.guide/how-to-contribute/
-
-[spec]: https://tools.ietf.org/html/bcp47
-
-[match]: https://tools.ietf.org/html/rfc4647
 
 [basic-range]: https://tools.ietf.org/html/rfc4647#section-2.1
 
+[build]: https://github.com/wooorm/bcp-47-match/actions
+
+[build-badge]: https://github.com/wooorm/bcp-47-match/workflows/main/badge.svg
+
+[contribute]: https://opensource.guide/how-to-contribute/
+
+[coverage]: https://codecov.io/github/wooorm/bcp-47-match
+
+[coverage-badge]: https://img.shields.io/codecov/c/github/wooorm/bcp-47-match.svg
+
+[downloads]: https://www.npmjs.com/package/bcp-47-match
+
+[downloads-badge]: https://img.shields.io/npm/dm/bcp-47-match.svg
+
+[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+
+[esmsh]: https://esm.sh
+
 [extended-range]: https://tools.ietf.org/html/rfc4647#section-2.2
+
+[license]: license
+
+[match]: https://tools.ietf.org/html/rfc4647
+
+[npm]: https://docs.npmjs.com/cli/install
+
+[size]: https://bundlephobia.com/result?p=bcp-47-match
+
+[size-badge]: https://img.shields.io/bundlephobia/minzip/bcp-47-match.svg
+
+[spec]: https://tools.ietf.org/html/bcp47
+
+[typescript]: https://www.typescriptlang.org

@@ -232,8 +232,14 @@ test('lookup(tags[, ranges="*"])', function () {
 })
 
 /**
+ * Check a case.
+ *
  * @param {Filter|Lookup} fn
+ *   Filter or lookup.
  * @param {[string|string[], string|string[]|undefined, unknown]} options
+ *   Tags, ranges, and expected result.
+ * @returns {undefined}
+ *   Nothing.
  */
 function check(fn, options) {
   assert.deepEqual(

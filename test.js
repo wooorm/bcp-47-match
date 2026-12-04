@@ -1,6 +1,6 @@
 /**
- * @typedef {import('./index.js').Filter} Filter
- * @typedef {import('./index.js').Lookup} Lookup
+ * @typedef {import('./lib/index.js').Filter} Filter
+ * @typedef {import('./lib/index.js').Lookup} Lookup
  */
 
 import assert from 'node:assert/strict'

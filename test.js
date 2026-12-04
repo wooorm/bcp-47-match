@@ -9,7 +9,7 @@ import chalk from 'chalk'
 import {basicFilter, extendedFilter, lookup} from './index.js'
 
 test('basicFilter(tags[, ranges="*"])', function () {
-  /** @type {Array<[string|string[], string|string[]|undefined, unknown]>} */
+  /** @type {Array<[string[] | string, string[] | string | undefined, unknown]>} */
   const basics = [
     ['de-de', undefined, ['de-de']],
     ['de-de', '*', ['de-de']],
@@ -90,7 +90,7 @@ test('basicFilter(tags[, ranges="*"])', function () {
 })
 
 test('extendedFilter(tags[, ranges="*""])', function () {
-  /** @type {Array<[string|string[], string|string[]|undefined, unknown]>} */
+  /** @type {Array<[string[] | string, string[] | string | undefined, unknown]>} */
   const extendeds = [
     ['de-de', undefined, ['de-de']],
     ['de-de', '*', ['de-de']],
@@ -234,9 +234,9 @@ test('lookup(tags[, ranges="*"])', function () {
 /**
  * Check a case.
  *
- * @param {Filter|Lookup} fn
+ * @param {Filter | Lookup} fn
  *   Filter or lookup.
- * @param {[string|string[], string|string[]|undefined, unknown]} options
+ * @param {[string[] | string, string[] | string | undefined, unknown]} options
  *   Tags, ranges, and expected result.
  * @returns {undefined}
  *   Nothing.

@@ -4,15 +4,26 @@
  */
 
 /**
- * @typedef {string} Tag
- *   BCP-47 tag.
- * @typedef {Array<Tag>} Tags
- *   List of BCP-47 tags.
  * @typedef {string} Range
  *   RFC 4647 range.
+ */
+
+/**
  * @typedef {Array<Range>} Ranges
  *   List of RFC 4647 range.
- *
+ */
+
+/**
+ * @typedef {Array<Tag>} Tags
+ *   List of BCP-47 tags.
+ */
+
+/**
+ * @typedef {string} Tag
+ *   BCP-47 tag.
+ */
+
+/**
  * @callback Check
  *   An internal check.
  * @param {Tag} tag
@@ -21,9 +32,14 @@
  *   RFC 4647 range.
  * @returns {boolean}
  *   Whether the range matches the tag.
- *
+ */
+
+/**
  * @typedef {FilterOrLookup<true>} Filter
  *   Filter: yields all tags that match a range.
+ */
+
+/**
  * @typedef {FilterOrLookup<false>} Lookup
  *   Lookup: yields the best tag that matches a range.
  */
@@ -33,11 +49,11 @@
  *   Whether to filter or perform a lookup.
  * @callback FilterOrLookup
  *   A check.
- * @param {Tag|Tags} tags
+ * @param {Tags | Tag} tags
  *   One or more BCP-47 tags.
- * @param {Range|Ranges|undefined} [ranges='*']
+ * @param {Ranges | Range | undefined} [ranges='*']
  *   One or more RFC 4647 ranges.
- * @returns {IsFilter extends true ? Tags : Tag|undefined}
+ * @returns {IsFilter extends true ? Tags : Tag | undefined}
  *   Result.
  */
 
@@ -52,6 +68,7 @@
  * That way, earlier ranges matching any tag have precedence over later ranges.
  *
  * @template {boolean} IsFilter
+ *   Whether to filter or perform a lookup.
  * @param {Check} check
  *   A check.
  * @param {IsFilter} filter
@@ -63,11 +80,11 @@ function factory(check, filter) {
   /**
    * Filter or lookup.
    *
-   * @param {Tag|Tags} tags
+   * @param {Tags | Tag} tags
    *   One or more BCP-47 tags.
-   * @param {Range|Ranges|undefined} [ranges='*']
+   * @param {Ranges | Range | undefined} [ranges='*']
    *   One or more RFC 4647 ranges.
-   * @returns {IsFilter extends true ? Tags : Tag|undefined}
+   * @returns {IsFilter extends true ? Tags : Tag | undefined}
    *   Result.
    */
   return function (tags, ranges) {
@@ -91,7 +108,7 @@ function factory(check, filter) {
         if (check(left[leftIndex].toLowerCase(), range)) {
           // Exit if this is a lookup and we have a match.
           if (!filter) {
-            return /** @type {IsFilter extends true ? Tags : Tag|undefined} */ (
+            return /** @type {IsFilter extends true ? Tags : Tag | undefined} */ (
               left[leftIndex]
             )
           }
@@ -107,7 +124,7 @@ function factory(check, filter) {
 
     // If this is a filter, return the list.  If it’s a lookup, we didn’t find
     // a match, so return `undefined`.
-    return /** @type {IsFilter extends true ? Tags : Tag|undefined} */ (
+    return /** @type {IsFilter extends true ? Tags : Tag | undefined} */ (
       filter ? matches : undefined
     )
   }
@@ -117,9 +134,9 @@ function factory(check, filter) {
  * Basic Filtering (Section 3.3.1) matches a language priority list consisting
  * of basic language ranges (Section 2.1) to sets of language tags.
  *
- * @param {Tag|Tags} tags
+ * @param {Tags | Tag} tags
  *   One or more BCP-47 tags.
- * @param {Range|Ranges|undefined} [ranges='*']
+ * @param {Ranges | Range | undefined} [ranges='*']
  *   One or more RFC 4647 ranges.
  * @returns {Tags}
  *   List of BCP-47 tags.
@@ -133,9 +150,9 @@ export const basicFilter = factory(function (tag, range) {
  * consisting of extended language ranges (Section 2.2) to sets of language
  * tags.
  *
- * @param {Tag|Tags} tags
+ * @param {Tags | Tag} tags
  *   One or more BCP-47 tags.
- * @param {Range|Ranges|undefined} [ranges='*']
+ * @param {Ranges | Range | undefined} [ranges='*']
  *   One or more RFC 4647 ranges.
  * @returns {Tags}
  *   List of BCP-47 tags.
@@ -189,11 +206,11 @@ export const extendedFilter = factory(function (tag, range) {
  * language ranges to sets of language tags to find the one exact language tag
  * that best matches the range.
  *
- * @param {Tag|Tags} tags
+ * @param {Tags | Tag} tags
  *   One or more BCP-47 tags.
- * @param {Range|Ranges|undefined} [ranges='*']
+ * @param {Ranges | Range | undefined} [ranges='*']
  *   One or more RFC 4647 ranges.
- * @returns {Tag|undefined}
+ * @returns {Tag | undefined}
  *   BCP-47 tag.
  */
 export const lookup = factory(function (tag, range) {
@@ -215,7 +232,7 @@ export const lookup = factory(function (tag, range) {
 /**
  * Validate tags or ranges, and cast them to arrays.
  *
- * @param {string|Array<string>} values
+ * @param {Array<string> | string} values
  *   Tags or ranges.
  * @param {string} name
  *   Kind of value (used in error).

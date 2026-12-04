@@ -2,10 +2,10 @@
 
 # bcp-47-match
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
 Match BCP 47 language tags with language ranges per RFC 4647.
 
@@ -28,8 +28,8 @@ Match BCP 47 language tags with language ranges per RFC 4647.
 
 ## What is this?
 
-This package can match [BCP 47][spec] language tags with “language ranges” per
-[RFC 4647][match].
+This package can match [BCP 47][ietf-bcp-47] language tags with
+“language ranges” per [RFC 4647][ietf-rfc-4647].
 This is done by the `:lang()` pseudo class in CSS, the `Accept-Language` HTTP
 header, and a few other places.
 
@@ -40,8 +40,8 @@ language tags.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 14.14+, 16.0+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 14.14+, 16.0+), install with [npm][npmjs-install]:
 
 ```sh
 npm install bcp-47-match
@@ -90,8 +90,10 @@ console.log(lookup(tags, 'jp')) // => undefined
 
 ## API
 
-This package exports the identifier `basicFilter`, `extendedFilter`, and
-`lookup`.
+This package exports the identifiers
+[`basicFilter`][api-basic-filter],
+[`extendedFilter`][api-extended-filter],
+and [`lookup`][api-lookup].
 There is no default export.
 
 ### `basicFilter(tags[, ranges='*'])`
@@ -134,7 +136,7 @@ Returns a list of matching tags in the order they matched.
   — list of BCP 47 tags
 * `ranges` (`string` or `Array<string>`, default: `'*'`)
   — list of RFC 4647
-  [basic ranges][basic-range]
+  [basic ranges][ietf-rfc-4647-basic-range]
   (aka, matching `/^(\*|[a-z]{1,8}(-[a-z0-9]{1,8})*)$/i`)
 
 ###### Returns
@@ -180,7 +182,7 @@ with further ranges.
 * `tags` (`string` or `Array<string>`)
   — list of BCP 47 tags
 * `ranges` (`string` or `Array<string>`, default: `'*'`)
-  — list of RFC 4647 [extended ranges][extended-range]
+  — list of RFC 4647 [extended ranges][ietf-rfc-4647-extended-range]
   (aka, matching `/^(\*|[a-z]{1,8})(-(\*|[a-z0-9]{1,8}))*$/i`)
 
 ###### Returns
@@ -268,48 +270,54 @@ This package is safe.
 ## Contribute
 
 Yes please!
-See [How to Contribute to Open Source][contribute].
+See [How to Contribute to Open Source][opensource-guide-contribute].
 
 ## License
 
-[MIT][license] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
 
 <!-- Definitions -->
 
-[author]: https://wooorm.com
+[api-basic-filter]: #basicfiltertags-ranges
 
-[basic-range]: https://tools.ietf.org/html/rfc4647#section-2.1
+[api-extended-filter]: #extendedfiltertags-ranges
 
-[build]: https://github.com/wooorm/bcp-47-match/actions
+[api-lookup]: #lookuptags-ranges
 
-[build-badge]: https://github.com/wooorm/bcp-47-match/workflows/main/badge.svg
+[badge-build-image]: https://github.com/wooorm/bcp-47-match/workflows/main/badge.svg
 
-[contribute]: https://opensource.guide/how-to-contribute/
+[badge-build-url]: https://github.com/wooorm/bcp-47-match/actions
 
-[coverage]: https://codecov.io/github/wooorm/bcp-47-match
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/wooorm/bcp-47-match.svg
 
-[coverage-badge]: https://img.shields.io/codecov/c/github/wooorm/bcp-47-match.svg
+[badge-coverage-url]: https://codecov.io/github/wooorm/bcp-47-match
 
-[downloads]: https://www.npmjs.com/package/bcp-47-match
+[badge-downloads-image]: https://img.shields.io/npm/dm/bcp-47-match.svg
 
-[downloads-badge]: https://img.shields.io/npm/dm/bcp-47-match.svg
+[badge-downloads-url]: https://www.npmjs.com/package/bcp-47-match
 
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-image]: https://img.shields.io/bundlejs/size/bcp-47-match
+
+[badge-size-url]: https://bundlejs.com/?q=bcp-47-match
 
 [esmsh]: https://esm.sh
 
-[extended-range]: https://tools.ietf.org/html/rfc4647#section-2.2
+[file-license]: license
 
-[license]: license
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[match]: https://tools.ietf.org/html/rfc4647
+[ietf-bcp-47]: https://tools.ietf.org/html/bcp47
 
-[npm]: https://docs.npmjs.com/cli/install
+[ietf-rfc-4647]: https://tools.ietf.org/html/rfc4647
 
-[size]: https://bundlephobia.com/result?p=bcp-47-match
+[ietf-rfc-4647-basic-range]: https://tools.ietf.org/html/rfc4647#section-2.1
 
-[size-badge]: https://img.shields.io/bundlephobia/minzip/bcp-47-match.svg
+[ietf-rfc-4647-extended-range]: https://tools.ietf.org/html/rfc4647#section-2.2
 
-[spec]: https://tools.ietf.org/html/bcp47
+[npmjs-install]: https://docs.npmjs.com/cli/install
+
+[opensource-guide-contribute]: https://opensource.guide/how-to-contribute/
 
 [typescript]: https://www.typescriptlang.org
+
+[wooorm]: https://wooorm.com

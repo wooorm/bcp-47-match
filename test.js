@@ -28,6 +28,9 @@ test('basicFilter(tags[, ranges="*"])', function () {
     ['de-CH-1996', 'de-CH', ['de-CH-1996']],
     ['nb', 'no', []],
     ['zh-Hans', 'zh-CN', []],
+    ['en-de-x', 'de', []],
+    ['sgn-DE', 'de', []],
+    ['zh-Hant-TW', 'hant-tw', []],
     [['de-de', 'de', 'en-GB', 'en'], 'de', ['de-de', 'de']],
     [['de-de', 'de', 'en-GB', 'en'], 'en', ['en-GB', 'en']],
     [

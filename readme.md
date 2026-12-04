@@ -7,7 +7,8 @@
 [![Downloads][badge-downloads-image]][badge-downloads-url]
 [![Size][badge-size-image]][badge-size-url]
 
-Match BCP 47 language tags with language ranges per RFC 4647.
+Match [BCP 47][rfc-editor-bcp-47] language tags with language ranges per
+[RFC 4647][rfc-editor-rfc-4647].
 
 ## Contents
 
@@ -16,10 +17,9 @@ Match BCP 47 language tags with language ranges per RFC 4647.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`basicFilter(tags[, ranges='*'])`](#basicfiltertags-ranges)
-  * [`extendedFilter(tags[, ranges='*'])`](#extendedfiltertags-ranges)
-  * [`lookup(tags, ranges)`](#lookuptags-ranges)
-* [Types](#types)
+  * [`basicFilter(tags[, ranges])`](#basicfiltertags-ranges)
+  * [`extendedFilter(tags[, ranges])`](#extendedfiltertags-ranges)
+  * [`lookup(tags[, ranges])`](#lookuptags-ranges)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Related](#related)
@@ -28,10 +28,11 @@ Match BCP 47 language tags with language ranges per RFC 4647.
 
 ## What is this?
 
-This package can match [BCP 47][ietf-bcp-47] language tags with
-“language ranges” per [RFC 4647][ietf-rfc-4647].
-This is done by the `:lang()` pseudo class in CSS, the `Accept-Language` HTTP
-header, and a few other places.
+This package can match BCP 47 language tags with “language ranges”,
+per RFC 4647.
+This is done by the `:lang()` pseudo class in CSS,
+the `Accept-Language` HTTP header,
+and a few other places.
 
 ## When should I use this?
 
@@ -41,23 +42,18 @@ language tags.
 ## Install
 
 This package is [ESM only][github-gist-esm].
-In Node.js (version 14.14+, 16.0+), install with [npm][npmjs-install]:
+In Node.js (version 22+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install bcp-47-match
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```js
-import * as bcp47Match from 'https://esm.sh/bcp-47-match@2'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
 
 ```html
 <script type="module">
-  import * as bcp47Match from 'https://esm.sh/bcp-47-match@2?bundle'
+  import {basicFilter, extendedFilter, lookup} from 'https://esm.sh/bcp-47-match@3?bundle'
 </script>
 ```
 
@@ -92,18 +88,20 @@ console.log(lookup(tags, 'jp')) // => undefined
 
 This package exports the identifiers
 [`basicFilter`][api-basic-filter],
-[`extendedFilter`][api-extended-filter],
-and [`lookup`][api-lookup].
+[`extendedFilter`][api-extended-filter], and
+[`lookup`][api-lookup].
 There is no default export.
+It exports no [TypeScript][] types.
 
-### `basicFilter(tags[, ranges='*'])`
-
-> 👉 **Note**: See
-> [Basic Filtering spec](https://tools.ietf.org/html/rfc4647#section-3.3.1)
+### `basicFilter(tags[, ranges])`
 
 Match language tags to a list of simple ranges.
-Searches for matches between the first range and all tags, and continues
-with further ranges.
+
+> 👉 **Note**:
+> see [RFC 4647 § 3.3.1][rfc-editor-rfc-4647-basic-filtering].
+
+Searches for matches between the first range and all tags,
+and continues with further ranges.
 Returns a list of matching tags in the order they matched.
 
 <details><summary>View matching table</summary>
@@ -132,11 +130,10 @@ Returns a list of matching tags in the order they matched.
 
 ###### Parameters
 
-* `tags` (`string` or `Array<string>`)
+* `tags` (`Array<string>` or `string`)
   — list of BCP 47 tags
-* `ranges` (`string` or `Array<string>`, default: `'*'`)
-  — list of RFC 4647
-  [basic ranges][ietf-rfc-4647-basic-range]
+* `ranges` (`Array<string>` or `string`, default: `'*'`)
+  — list of RFC 4647 [basic ranges][rfc-editor-rfc-4647-basic-range]
   (aka, matching `/^(\*|[a-z]{1,8}(-[a-z0-9]{1,8})*)$/i`)
 
 ###### Returns
@@ -144,14 +141,16 @@ Returns a list of matching tags in the order they matched.
 Possibly empty list of matching tags in the order they matched
 (`Array<string>`).
 
-### `extendedFilter(tags[, ranges='*'])`
-
-> 👉 **Note**: See
-> [Extended Filtering spec](https://tools.ietf.org/html/rfc4647#section-3.3.2)
+### `extendedFilter(tags[, ranges])`
 
 Match language tags to a list of extended ranges.
-Searches for matches between the first range and all tags, and continues
-with further ranges.
+
+> 👉 **Note**:
+> see [RFC 4647 § 3.3.2][rfc-editor-rfc-4647-extended-filtering].
+
+Searches for matches between the first range and all tags,
+and continues with further ranges.
+Returns a list of matching tags in the order they matched.
 
 <details><summary>View matching table</summary>
 
@@ -179,10 +178,10 @@ with further ranges.
 
 ###### Parameters
 
-* `tags` (`string` or `Array<string>`)
+* `tags` (`Array<string>` or `string`)
   — list of BCP 47 tags
-* `ranges` (`string` or `Array<string>`, default: `'*'`)
-  — list of RFC 4647 [extended ranges][ietf-rfc-4647-extended-range]
+* `ranges` (`Array<string>` or `string`, default: `'*'`)
+  — list of RFC 4647 [extended ranges][rfc-editor-rfc-4647-extended-range]
   (aka, matching `/^(\*|[a-z]{1,8})(-(\*|[a-z0-9]{1,8}))*$/i`)
 
 ###### Returns
@@ -190,14 +189,15 @@ with further ranges.
 Possibly empty list of matching tags in the order they matched
 (`Array<string>`).
 
-### `lookup(tags, ranges)`
-
-> 👉 **Note**: See
-> [Lookup spec](https://tools.ietf.org/html/rfc4647#section-3.4)
+### `lookup(tags[, ranges])`
 
 Find the best language tag that matches a list of ranges.
-Searches for a match between the first range and all tags, and continues
-with further ranges.
+
+> 👉 **Note**:
+> see [RFC 4647 § 3.4][rfc-editor-rfc-4647-lookup].
+
+Searches for a match between the first range and all tags,
+and continues with further ranges.
 Returns the first match, if any.
 
 <details><summary>View matching table</summary>
@@ -226,25 +226,26 @@ Returns the first match, if any.
 
 ###### Parameters
 
-* `tags` (`string` or `Array<string>`)
+* `tags` (`Array<string>` or `string`)
   — list of BCP 47 tags
-* `ranges` (`string` or `Array<string>`)
-  — list of RFC 4647 basic ranges (but `*` is ignored)
+* `ranges` (`Array<string>` or `string`, optional)
+  — list of RFC 4647 [basic ranges][rfc-editor-rfc-4647-basic-range]
+  (`*` is ignored)
 
 ###### Returns
 
-First matching tag in `tags`, `undefined` otherwise (`string?`).
-
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports no additional types.
+First matching tag in `tags` (`string`),
+or `undefined` when nothing matched.
 
 ## Compatibility
 
-This package is at least compatible with all maintained versions of Node.js.
-As of now, that is Node.js 14.14+ and 16.0+.
-It also works in Deno and modern browsers.
+This package is compatible with maintained versions of Node.js.
+
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`bcp-47-match@3`,
+compatible with Node.js 22.
 
 ## Security
 
@@ -252,19 +253,19 @@ This package is safe.
 
 ## Related
 
-* [`wooorm/bcp-47`](https://github.com/wooorm/bcp-47)
+* [`wooorm/bcp-47`][github-bcp-47]
   — parse and serialize BCP 47 language tags
-* [`wooorm/bcp-47-normalize`](https://github.com/wooorm/bcp-47-normalize)
+* [`wooorm/bcp-47-normalize`][github-bcp-47-normalize]
   — normalize, canonicalize, and format BCP 47 tags
-* [`wooorm/iso-3166`](https://github.com/wooorm/iso-3166)
+* [`wooorm/iso-3166`][github-iso-3166]
   — ISO 3166 codes
-* [`wooorm/iso-639-2`](https://github.com/wooorm/iso-639-2)
+* [`wooorm/iso-639-2`][github-iso-639-2]
   — ISO 639-2 codes
-* [`wooorm/iso-639-3`](https://github.com/wooorm/iso-639-3)
+* [`wooorm/iso-639-3`][github-iso-639-3]
   — ISO 639-3 codes
-* [`wooorm/iso-15924`](https://github.com/wooorm/iso-15924)
+* [`wooorm/iso-15924`][github-iso-15924]
   — ISO 15924 codes
-* [`wooorm/un-m49`](https://github.com/wooorm/un-m49)
+* [`wooorm/un-m49`][github-un-m49]
   — UN M49 codes
 
 ## Contribute
@@ -304,19 +305,39 @@ See [How to Contribute to Open Source][opensource-guide-contribute].
 
 [file-license]: license
 
+[github-bcp-47]: https://github.com/wooorm/bcp-47
+
+[github-bcp-47-normalize]: https://github.com/wooorm/bcp-47-normalize
+
 [github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[ietf-bcp-47]: https://tools.ietf.org/html/bcp47
+[github-iso-15924]: https://github.com/wooorm/iso-15924
 
-[ietf-rfc-4647]: https://tools.ietf.org/html/rfc4647
+[github-iso-3166]: https://github.com/wooorm/iso-3166
 
-[ietf-rfc-4647-basic-range]: https://tools.ietf.org/html/rfc4647#section-2.1
+[github-iso-639-2]: https://github.com/wooorm/iso-639-2
 
-[ietf-rfc-4647-extended-range]: https://tools.ietf.org/html/rfc4647#section-2.2
+[github-iso-639-3]: https://github.com/wooorm/iso-639-3
+
+[github-un-m49]: https://github.com/wooorm/un-m49
 
 [npmjs-install]: https://docs.npmjs.com/cli/install
 
 [opensource-guide-contribute]: https://opensource.guide/how-to-contribute/
+
+[rfc-editor-bcp-47]: https://www.rfc-editor.org/info/bcp47/
+
+[rfc-editor-rfc-4647]: https://www.rfc-editor.org/rfc/rfc4647
+
+[rfc-editor-rfc-4647-basic-filtering]: https://www.rfc-editor.org/rfc/rfc4647#section-3.3.1
+
+[rfc-editor-rfc-4647-basic-range]: https://www.rfc-editor.org/rfc/rfc4647#section-2.1
+
+[rfc-editor-rfc-4647-extended-filtering]: https://www.rfc-editor.org/rfc/rfc4647#section-3.3.2
+
+[rfc-editor-rfc-4647-extended-range]: https://www.rfc-editor.org/rfc/rfc4647#section-2.2
+
+[rfc-editor-rfc-4647-lookup]: https://www.rfc-editor.org/rfc/rfc4647#section-3.4
 
 [typescript]: https://www.typescriptlang.org
 

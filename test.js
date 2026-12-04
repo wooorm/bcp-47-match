@@ -1,8 +1,3 @@
-/**
- * @typedef {import('./lib/index.js').Filter} Filter
- * @typedef {import('./lib/index.js').Lookup} Lookup
- */
-
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import chalk from 'chalk'
@@ -234,7 +229,7 @@ test('lookup(tags[, ranges="*"])', function () {
 /**
  * Check a case.
  *
- * @param {Filter | Lookup} fn
+ * @param {(tags: Array<string> | string, ranges?: Array<string> | string) => unknown} fn
  *   Filter or lookup.
  * @param {[string[] | string, string[] | string | undefined, unknown]} options
  *   Tags, ranges, and expected result.
